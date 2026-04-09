@@ -701,6 +701,7 @@ export async function runMemoryFlushIfNeeded(params: {
           memoryFlushWritePath,
           prompt: activeMemoryFlushPlan.prompt,
           extraSystemPrompt: flushSystemPrompt,
+          isFallback: runOptions?.isFallback ?? false,
           bootstrapPromptWarningSignaturesSeen,
           bootstrapPromptWarningSignature:
             bootstrapPromptWarningSignaturesSeen[bootstrapPromptWarningSignaturesSeen.length - 1],
