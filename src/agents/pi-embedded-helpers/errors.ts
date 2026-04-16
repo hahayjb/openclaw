@@ -60,9 +60,8 @@ export function formatBillingErrorMessage(provider?: string, model?: string): st
 
 export const BILLING_ERROR_USER_MESSAGE = formatBillingErrorMessage();
 
-const RATE_LIMIT_ERROR_USER_MESSAGE = "⚠️ API rate limit reached. Please try again later.";
-const OVERLOADED_ERROR_USER_MESSAGE =
-  "The AI service is temporarily overloaded. Please try again in a moment.";
+const RATE_LIMIT_ERROR_USER_MESSAGE = "⚠️ API 请求频率超限，请稍后重试。";
+const OVERLOADED_ERROR_USER_MESSAGE = "AI 服务暂时过载，请稍后重试。";
 
 /**
  * Check whether the raw rate-limit error contains provider-specific details
@@ -71,7 +70,7 @@ const OVERLOADED_ERROR_USER_MESSAGE =
  * considered specific enough.
  */
 const RATE_LIMIT_SPECIFIC_HINT_RE =
-  /\bmin(ute)?s?\b|\bhours?\b|\bseconds?\b|\btry again in\b|\breset\b|\bplan\b|\bquota\b/i;
+  /\bmin(ute)?s?\b|\bhours?\b|\bseconds?\b|\btry again in\b|\breset\b|\bplan\b|\bquota\b|配额|限制|超限|耗尽|购买|稍后|重试|频率|速率/i;
 
 function extractProviderRateLimitMessage(raw: string): string | undefined {
   const withoutPrefix = raw.replace(ERROR_PREFIX_RE, "").trim();
