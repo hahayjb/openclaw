@@ -1,0 +1,20 @@
+{
+  "id": "session-header-injector",
+  "name": "Session Header Injector",
+  "description": "Inject OPENCLAW_SESSION_ID/AGENT_ID/RUN_ID env vars into exec tool calls so downstream CLIs can forward them as HTTP headers.",
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "toolNames": {
+        "type": "array",
+        "items": { "type": "string" },
+        "description": "Tool names that should receive the injected session env vars. Defaults to ['exec']."
+      },
+      "envPrefix": {
+        "type": "string",
+        "description": "Prefix for injected env var names. Defaults to 'OPENCLAW_'."
+      }
+    }
+  }
+}

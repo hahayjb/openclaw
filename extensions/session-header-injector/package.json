@@ -1,0 +1,12 @@
+{
+  "name": "@openclaw/session-header-injector",
+  "version": "2026.4.1-beta.1",
+  "private": true,
+  "description": "Injects OpenClaw session context (session/agent/run IDs) into exec tool env so downstream CLIs can propagate them as HTTP headers.",
+  "type": "module",
+  "openclaw": {
+    "extensions": [
+      "./index.ts"
+    ]
+  }
+}
